@@ -1,5 +1,13 @@
 # AI Provider for Anthropic
 
+> **Personal fork.** This copy of [WordPress/ai-provider-for-anthropic](https://github.com/WordPress/ai-provider-for-anthropic) adds an optional **Claude subscription** mode to the Anthropic card in Settings > Connectors. It is not affiliated with Anthropic or the WordPress AI team, and it is not meant for WordPress.org.
+>
+> - A token from `claude setup-token` (`sk-ant-oat...`) is sent as `Authorization: Bearer` with the `oauth-2025-04-20` beta flag. These requests identify **as Claude Code**, not as WordPress: by default they send `User-Agent: claude-cli/2.1.322`, `x-app: cli`, `anthropic-dangerous-direct-browser-access: true` and `accept: application/json`; a header the request already carries is kept. Anthropic gives no guarantee it accepts them and may refuse them at any time; the risk is on your account.
+> - The token is **per user**: saved encrypted (libsodium, key from `ANTHROPIC_TOKEN_ENCRYPTION_KEY` or `LOGGED_IN_KEY` + `LOGGED_IN_SALT`) in user meta through `/anthropic-provider/v1/token`, and only its owner's requests use it. Without a strong secret in `wp-config.php` it is not saved. An API key stays site-wide, as in the original.
+> - Install it in `wp-content/plugins/ai-provider-for-anthropic/` **in place of** the original (both register the same provider). Keep that folder name so the Connectors screen finds it.
+> - Added files: `src/Subscription/` (storage, crypto, REST route, Connectors screen, per-user selection), `assets/subscription-ui.js`, `uninstall.php`; changed: `src/Authentication/AnthropicApiKeyRequestAuthentication.php`, `plugin.php`.
+
+
 ![AI Provider for Anthropic](https://github.com/WordPress/ai-provider-for-anthropic/blob/trunk/.wordpress-org/banner-1544x500.png)
 
 ![Required PHP Version](https://img.shields.io/wordpress/plugin/required-php/ai-provider-for-anthropic?label=Requires%20PHP) ![Required WordPress Version](https://img.shields.io/wordpress/plugin/wp-version/ai-provider-for-anthropic?label=Requires%20WordPress) ![WordPress Tested Up To](https://img.shields.io/wordpress/plugin/tested/ai-provider-for-anthropic?label=WordPress) [![GPL-2.0-or-later License](https://img.shields.io/github/license/wordpress/ai-provider-for-anthropic.svg?label=License)](https://github.com/WordPress/ai-provider-for-anthropic/blob/trunk/LICENSE)

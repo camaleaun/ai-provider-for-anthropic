@@ -310,7 +310,24 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
         ];
 
         $systemInstruction = $config->getSystemInstruction();
-        if ($systemInstruction) {
+        $requestAuthentication = $this->getRequestAuthentication();
+        $isOAuthToken = $requestAuthentication instanceof AnthropicApiKeyRequestAuthentication
+            && AnthropicApiKeyRequestAuthentication::isOAuthToken($requestAuthentication->getApiKey());
+        if ($isOAuthToken) {
+            // The Anthropic OAuth path used by Claude Code and Studio requires this identity block.
+            $params['system'] = [
+                [
+                    'type' => 'text',
+                    'text' => AnthropicApiKeyRequestAuthentication::CLAUDE_CODE_IDENTITY,
+                ],
+            ];
+            if ($systemInstruction) {
+                $params['system'][] = [
+                    'type' => 'text',
+                    'text' => $systemInstruction,
+                ];
+            }
+        } elseif ($systemInstruction) {
             $params['system'] = $systemInstruction;
         }
 

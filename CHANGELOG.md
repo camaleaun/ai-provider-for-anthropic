@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.  The format
 
 ## [Unreleased] - TBD
 
+## [1.1.0] - 2026-12-11
+### Added
+- Personal fork: optional per-user Claude subscription tokens (`claude setup-token`), sent as `Authorization: Bearer` with the `oauth-2025-04-20` beta flag, identifying as Claude Code (`User-Agent: claude-cli/...`, `x-app: cli`). Stored encrypted in user meta, saved through `/anthropic-provider/v1/token`, and chosen in the Connectors card. Anthropic gives no guarantee that it accepts these requests.
+
 ## [1.0.6] - 2026-12-03
 ### Changed
 - Updated setup and FAQ documentation for Connectors API-key configuration, key precedence, and connection troubleshooting ([#56](https://github.com/WordPress/ai-provider-for-anthropic/pull/56)).
